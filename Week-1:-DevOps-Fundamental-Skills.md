@@ -63,6 +63,11 @@ CloudSkills Guiding Principles and Winning Patterns to master: Guiding Principle
 
 ![Cloudskills Guiding Principles](https://user-images.githubusercontent.com/57694018/108438322-cd656080-722d-11eb-9c5c-d74f522ea7a4.png)
 
+OBS: In order to referr this image here, I had to:
+* Create an issue
+* In the issue comment, upload the image
+* Insert the image by pasting the URL in the field
+
 ## Labs
 
 The practical component this week included working through the following five projects:
