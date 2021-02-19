@@ -1,6 +1,6 @@
-# Welcome to the Cloudskills Cloudnative Devops Bootcamp wiki!
+# Welcome to the CloudSkills Cloud Native Devops Bootcamp wiki!
 
-The idea here is to document as much as possible information regarding the lectures and labs covered in the CloudSkills Cloud Native DevOps Bootcamp.
+The idea here is to document as much information as possible regarding the lectures and labs covered in the bootcamp.
 
 Each week's progress will be documented in its own dedicated page below:
 
