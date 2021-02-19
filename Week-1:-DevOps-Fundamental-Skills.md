@@ -8,39 +8,42 @@ Some of the key talking points discussed by Michael Levan covered the following 
 
 The need to have some security skills:
 
-Static code analysis - Linters etc
-Unit test - Confirms code is doing what it is supposed to be doing
-Performance test - Speed of application
+* Static code analysis - Linters etc
+* Unit test - Confirms code is doing what it is supposed to be doing
+* Performance test - Speed of application
+
 Command-Line (CLI):
 
-Should be a cmd line wizard
-Azure CLI
-AWS CLI
-CLI tool is just a middleman to an API
+* Should be a cmd line wizard
+* Azure CLI
+* AWS CLI
+* CLI tool is just a middleman to an API
+
 Version/Source Control:
 
-Place to store code
-Version control == mange versions
-Collaboration
-Less bugs
-Everyone is aware
-NB: Always have Prod level code reviewed!
-Distributed Version control:
+* Place to store code
+* Version control == mange versions
+* Collaboration
+* Less bugs
+* Everyone is aware
+* NB: Always have Prod level code reviewed!
 
-GitHub
+Distributed Version control:
+* GitHub
+
 CI/CD:
 
-Build, test, and create an artifact out of the code to be used in deployment
-Deploy the code simply
-Continuous Delivery: Allows you to automatically deploy code daily, weekly, hourly, etc.
+* Build, test, and create an artifact out of the code to be used in deployment
+* Deploy the code simply
+* Continuous Delivery: Allows you to automatically deploy code daily, weekly, hourly, etc.
+* Continuous Deployment: Auto-Deploy each time you commit code
 
-Continuous Deployment: Auto-Deploy each time you commit code
+Three DevOps related books were suggested.
 
-Three DevOps related books were suggested. I have already read The Phoenix Project so need to read the other two.
+ - [ ] The Phoenix Project
+ - [ ] The DevOps Handbook
+ - [ ] Accelerate
 
- The Phoenix Project
- The DevOps Handbook
- Accelerate
 Mike Pfeiffer presented some extremely important non-technical points that are essential in succeeding in a high performing team:
 
 Leadership and communication are going to be the bridge to success.
@@ -58,23 +61,28 @@ Be a high performing team player!
 
 CloudSkills Guiding Principles and Winning Patterns to master: Guiding Principles
 
-Labs
+![Cloudskills Guiding Principles](https://user-images.githubusercontent.com/57694018/108438322-cd656080-722d-11eb-9c5c-d74f522ea7a4.png)
+
+## Labs
 
 The practical component this week included working through the following five projects:
 
-Project 1: Getting started with GitHub
-I already have a GitHub account, so I was good to go here.
+Project 1: [Getting started with GitHub](https://github.com/join?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F&source=header-home)
+The objective is to create a new GitHub account and a first repository (repo).
+Pre-requisites: Valid e-mail account.
 
-Project 2: Setting up your first Azure environment
-I already have an Azure account however my subscription had expired. Setup a new subscription for use in this bootcamp.
+Project 2: [Setting up your first Azure environment](https://azure.microsoft.com/pt-br/free/)
+The objective is to create a new Azure account.
+Pre-requisites: Valid Microsoft account and credit card number. A Microsoft account can be created during the process, but it will also require a valid cell phone number.
 
-Project 3: Setting up your first AWS environment
-This is my first-time using AWS - setup a new account.
+Project 3: [Setting up your first AWS environment](https://portal.aws.amazon.com/gp/aws/developer/registration/index.html?refid=em_127222)
+The objective is to create a new Azure account.
+Pre-requisites: Valid e-mail address and credit card number.
 
-Project 4: Setting up projects in GitHub
-New GitHub project is setup and tracking tasks for the bootcamp: CloudSkills Cloud Native DevOps Bootcamp Project
+Project 4: [Setting up projects in GitHub](https://docs.github.com/en/github/managing-your-work-on-github/creating-a-project-board)
+The objective is to create a new GitHub project board, which can be linked to an existing repo.
 
 Project 5: Setting up your first GitHub Action
-I have played a bit with GitHub Actions in the past but looking forward learning a lot more about them and CI/CD.
+The objective is to create a new GitHub Action, which is a kind of CI/CD pipeline, that can also be used to deploy code in different cloud platforms, by the use of plugins available in the marketplace.
 
-The workflow Action for this lab is setup, and the build output is working correctly.
+The build output is pretty much an echo message.
