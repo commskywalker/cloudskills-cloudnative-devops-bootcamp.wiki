@@ -72,7 +72,7 @@ CloudSkills Guiding Principles and Winning Patterns to master: Guiding Principle
 
 The practical component this week included working through the following five projects:
 
-## Project 1: [Getting started with GitHub](https://github.com/join?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F&source=header-home)
+### Project 1: [Getting started with GitHub](https://github.com/join?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F&source=header-home)
 
 The objective is to create a new GitHub account and a first repository (repo).
 
