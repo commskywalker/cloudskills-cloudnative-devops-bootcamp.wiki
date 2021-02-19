@@ -68,21 +68,26 @@ CloudSkills Guiding Principles and Winning Patterns to master: Guiding Principle
 The practical component this week included working through the following five projects:
 
 Project 1: [Getting started with GitHub](https://github.com/join?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F&source=header-home)
+
 The objective is to create a new GitHub account and a first repository (repo).
 Pre-requisites: Valid e-mail account.
 
 Project 2: [Setting up your first Azure environment](https://azure.microsoft.com/pt-br/free/)
+
 The objective is to create a new Azure account.
 Pre-requisites: Valid Microsoft account and credit card number. A Microsoft account can be created during the process, but it will also require a valid cell phone number.
 
 Project 3: [Setting up your first AWS environment](https://portal.aws.amazon.com/gp/aws/developer/registration/index.html?refid=em_127222)
+
 The objective is to create a new Azure account.
 Pre-requisites: Valid e-mail address and credit card number.
 
 Project 4: [Setting up projects in GitHub](https://docs.github.com/en/github/managing-your-work-on-github/creating-a-project-board)
+
 The objective is to create a new GitHub project board, which can be linked to an existing repo.
 
-Project 5: Setting up your first GitHub Action
+Project 5: [Setting up your first GitHub Action](https://docs.github.com/en/actions/learn-github-actions/introduction-to-github-actions)
+
 The objective is to create a new GitHub Action, which is a kind of CI/CD pipeline, that can also be used to deploy code in different cloud platforms, by the use of plugins available in the marketplace.
 
 The build output is pretty much an echo message.
