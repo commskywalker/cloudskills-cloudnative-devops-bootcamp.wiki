@@ -120,10 +120,45 @@ The practical component this week included working through the following six pro
 
 * Setting up Visual Studio Code onde Windows 10
 * Install PS and Python Extensions
-* Install VS Code "One Dark Pro" and Hackpot theme
+* Install VS Code "One Dark Pro" and "Hackpot" themes
 * Request access/Create to GitHub Codespaces (same as VS Code, but online)
 
 ### Project 2: Reusable and clean Python code
+
+Pre-requisites:
+
+* Clone this repo locally, create folders Week2 > Python, create s3.bucket.py
+* Install pylint linter extension (suggested by VS Code)
+* Had to reinstall Python to correct problem with PATH (Windows 10 environment variables) 
+* Upgraded pip version (found permission error)
+* Install boto3 library - run in VS Code "pip install boto3"
+
+Coding to create a new s3 bucket: 
+
+* Used functional programming (main function calling create_s3bucket function)
+* Define the main function "main()"
+* Call the create_s3buket function, passing the bucket_name variable as argument 
+* This variable will receive the bucket name value, later on, via user input in the main function call
+* Define the create_s3bucket function, passing the argument (bucket_name) as above. Then:
+  * Connect to the client. The client is, from authentication perspective, what is used to connect to AWS
+  * **OBS: boto3 will look for AWS CLI's previously set up configuration parameters to use here**
+  * **Setting up the client:** 
+    * Define a variable "s3_bucket" to call the boto3 library client "boto3.client" -> s3_bucket=boto3.client
+    * Pass the resource used by client - in this case s3 -> "boto3.client('s3',)"
+  * **Use boto3's create_bucket function:**
+    * Define another variable "bucket" to call the boto3 "create_bucket" function from the previous variable -> "bucket = s3_bucket.create_bucket"
+    * boto3's function call requires key-values to be passed as arguments:
+      * Bucket, for the bucket name 
+        * In this case, it will receive from the variable "bucket_name" -> Bucket=bucket_name        
+      * ACL, for the access level (e.g.: private, public)
+        * In this case, Mike decided to pre-define the value as private -> ACL='private' (but it could be received from main as well)
+  * Print the bucket variable to display the information regarding the bucket that has been created -> print(bucket)
+  * **Outside of the create_s3bucket function definition block**, make the bucket_name variable receive the value via "sys.argv[1]" call -> bucketname = sys.argv[1]
+* Afterwards:
+  * Put the main definition and function call in a try/except block, to catch and display errors
+  * -> try: (before def main) ; except Exception as e: print(e) (after def main)
+  * Ensure the code is running as the main application, not as imported file 
+  * -> if __name__ == '__main__' (there are 2 underscores before and after name and main 
 
 ### Project 3: Reusable and clean PowerShell code
 
