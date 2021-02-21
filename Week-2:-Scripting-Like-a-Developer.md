@@ -133,7 +133,7 @@ Pre-requisites:
 * Upgraded pip version (found permission error)
 * Install boto3 library - run in VS Code "pip install boto3"
 
-Coding to create a new s3 bucket: 
+Coding to create a new AWS S3 bucket: 
 
 * Used functional programming (main function calling create_s3bucket function)
 * Define the main function "main()"
@@ -161,6 +161,26 @@ Coding to create a new s3 bucket:
   * -> if __name__ == '__main__' (there are 2 underscores before and after name and main 
 
 ### Project 3: Reusable and clean PowerShell code
+
+Coding to create a new Resource Group in Azure: 
+
+* Define the function "New-ResourceGroup"
+* PowerShell (PS) has a [naming convention for its functions](https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.1) that dictates the `ApprovedVerb-SingleNoun` syntax
+* "Use a cmdletbinding to make it an advanced function"
+* [Cmdletbinding](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_cmdletbindingattribute?view=powershell-7.1) is a PS attribute that allows the function to operate as cmdlets compiled in C#
+* [Cmdlets](https://docs.microsoft.com/en-us/powershell/scripting/developer/cmdlet/cmdlet-overview?view=powershell-7.1), in turn, are lightweight commands, small scripts, based on .NET classes, intended to perform a single specific function  
+* Use the ["param" statement](https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.1#parameters) to define two mandatory parameters, separated by comma:
+  * rgName - Resource Group Name -> [parameter(Mandatory)] [string]$rgName,
+  * location - region where it will be located -> [parameter(Mandatory)] [string]$location,
+  * **OBS: The parameters are read and stored in variables - in  PS variables begin with $**
+* Define a PS [splatting variable](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_splatting?view=powershell-7.1) named "params" -> $params = @{
+  * name -> 'Name' = $rgName
+  * location -> 'Location' = $location
+* This variable is equivalent to a table/collection of values - in this case, all stored in individual variables  
+* When referred, those values will be passed to the command as a single unit. The purpose is to simplify the the cmdlet call
+* Call the standard PS cmdlet "New-AzResourceGroup" passing the "params" variable -> New-AzResourceGroup @params
+* **OBS: Bumped into the error "Your Azure credentials have not been set up or have expired, please run Connect-AzAccount to set up your Azure credentials."**
+* **OBS (ctnd): Running "az login --use-device-code" didn't work, so I tried "Connect-AzAccount", which apparently did the same, but somehow worked to maintain my PS terminal in VS Code logged in so it could run the cmdlet** 
 
 ### Project 4: Linting in PowerShell and Python
 
