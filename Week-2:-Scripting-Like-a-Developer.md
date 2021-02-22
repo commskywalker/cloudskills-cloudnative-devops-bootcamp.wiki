@@ -136,9 +136,10 @@ Pre-requisites:
 Coding to create a new AWS S3 bucket: 
 
 * Used functional programming (main function calling create_s3bucket function)
-* Define the main function "main()"
-* Call the create_s3buket function, passing the bucket_name variable as argument 
-* This variable will receive the bucket name value, later on, via user input in the main function call
+* Import boto3 (to call upon AWS resources) and sys (to receive arguments at runtime)
+* Define the main function -> def main():
+* Call the create_s3buket function, passing the bucket_name variable as argument -> create_s3buket(bucket_name)
+  * This variable will receive the bucket name value, later on, via user input in the main function call
 * Define the create_s3bucket function, passing the argument (bucket_name) as above. Then:
   * Connect to the client. The client is, from authentication perspective, what is used to connect to AWS
   * **OBS: boto3 will look for AWS CLI's previously set up configuration parameters to use here**
@@ -158,7 +159,7 @@ Coding to create a new AWS S3 bucket:
   * Put the main definition and function call in a try/except block, to catch and display errors
   * -> try: (before def main) ; except Exception as e: print(e) (after def main)
   * Ensure the code is running as the main application, not as imported file 
-  * -> if __name__ == '__main__' (there are 2 underscores before and after name and main 
+  * -> if __name__ == '__main__': main() (there are 2 underscores before and after name and main) 
 
 ### Project 3: Reusable and clean PowerShell code
 
@@ -184,6 +185,55 @@ Coding to create a new Resource Group in Azure:
 
 ### Project 4: Linting in PowerShell and Python
 
+Python - pylint
+
+* Install pylint -> pip install pylint (had to reinstall mine)
+* OBS on pylint/Python and PATH
+* Run "pylint .\s3bucket.py"
+* Added docstrings for module (script) and classes (main and create_s3bucket) 
+* Improved exception handling using stack tracing:
+  * Added "import logging"
+  * Changed from "except Exception" to "except SyntaxError"
+  * Changed from "print" to logging.exception"
+* Changed from "e" to "synterr" to conform to snake_case naming style
+
+PowerShell - PSScryptAnalyzer
+
+* Create a new file linting.ps1 in the same directory as the file to be analyzed
+* Call "Invoke-ScriptAnalyzer -Path ."
+* Added "SupportsShouldProcess" as a parameter to cmdletbinding
+* Added an if statement to check for the location, using the ShouldProcess -> if ($pscmdlet.ShouldProcess('location')){
+* Moved the New-AzResourceGroup @params to inside the if block
+
 ### Project 5: Testing in PowerShell and Python
 
-Project 6: Documenting code
+Unit Testing
+
+PowerShell - Pester
+
+* Describe to which PS function you're testing against -> 
+  * Describe "New-ResourceGroup" {
+    * $location = 'eastus2'
+    * $name = 'cloudskillsbootcamp'
+* "It" is metadata for human readability regarding the test
+* $name | Should be 'cloudskillsbootcamp' checks if the variable name has a value of 'cloudskillsbootcamp' 
+
+Python - unittest
+
+* Import unittest library
+* Define a class of type TestCase -> "class TestS3(unittest.TestCase):"
+* Test for exact value for bucket name ->
+  * def test_bucket_name_value(self):
+    * bucket = 'saulolf-cloudskills87'
+    * self.assertEqual(bucket, 'saulolf-cloudskills87')
+* Do the same for region
+* Test for correct data type for bucket name - in this, expected string ->
+  * def test_bucket_name_is_string(self):
+    * bucket = 'saulolf-cloudskills87'
+    * self.assertTrue(type(bucket, str))
+* Do the same for region
+* Check if the test itself is running as main, instead of being imported ->
+  * if __name__ == '__main__':
+    * unittest.main()
+
+### Project 6: Documenting code
