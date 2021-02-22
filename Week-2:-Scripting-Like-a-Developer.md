@@ -26,7 +26,7 @@ After installing, open Powershell and type "az login" and enter
 
 **OBS: If you need to login using a different browser/window/Microsoft account:**
 * Cancel the command (CTRL+C) and press "s"
-* Run the command "az login --use-device-code"
+* Run the command `az login --use-device-code`
 * Choose the browser/window and open https://microsoft.com/devicelogin
 * Inform the code received in the PowerShell CLI    
 * Choose the appropriate Microsoft account 
@@ -38,7 +38,7 @@ After installing, open AWS Management Console on web browser:
 * Create user Group (Administrators)
 * Attach the AdministratorAccess policy to the group
  
-After that, open PowerShell and type "aws configure" and enter
+After that, open PowerShell and type `aws configure` and enter
 
 **Document somewhere safe** (e.g.: password vault) and inform:
 * User Access Key ID
@@ -131,78 +131,99 @@ Pre-requisites:
 * Install pylint linter extension (suggested by VS Code)
 * Had to reinstall Python to correct problem with PATH (Windows 10 environment variables) 
 * Upgraded pip version (found permission error)
-* Install boto3 library - run in VS Code "pip install boto3"
+* Install boto3 library - run in VS Code `pip install boto3`
 
 Coding to create a new AWS S3 bucket: 
 
 * Used functional programming (main function calling create_s3bucket function)
 * Import boto3 (to call upon AWS resources) and sys (to receive arguments at runtime)
-* Define the main function -> def main():
-* Call the create_s3buket function, passing the bucket_name variable as argument -> create_s3buket(bucket_name)
+* Define the main function -> `def main():`
+* Call the create_s3buket function, passing the bucket_name variable as argument -> `create_s3buket(bucket_name)`
   * This variable will receive the bucket name value, later on, via user input in the main function call
 * Define the create_s3bucket function, passing the argument (bucket_name) as above. Then:
   * Connect to the client. The client is, from authentication perspective, what is used to connect to AWS
   * **OBS: boto3 will look for AWS CLI's previously set up configuration parameters to use here**
   * **Setting up the client:** 
-    * Define a variable "s3_bucket" to call the boto3 library client "boto3.client" -> s3_bucket=boto3.client
-    * Pass the resource used by client - in this case s3 -> "boto3.client('s3',)"
+    * Define a variable "s3_bucket" to call the boto3 library client "boto3.client" -> `s3_bucket=boto3.client`
+    * Pass the resource used by client - in this case s3 -> `boto3.client('s3',)`
   * **Use boto3's create_bucket function:**
-    * Define another variable "bucket" to call the boto3 "create_bucket" function from the previous variable -> "bucket = s3_bucket.create_bucket"
+    * Define another variable "bucket" to call the boto3 "create_bucket" function from the previous variable -> `bucket = s3_bucket.create_bucket`
     * boto3's function call requires key-values to be passed as arguments:
       * Bucket, for the bucket name 
-        * In this case, it will receive from the variable "bucket_name" -> Bucket=bucket_name        
+        * In this case, it will receive from the variable "bucket_name" -> `Bucket=bucket_name`        
       * ACL, for the access level (e.g.: private, public)
-        * In this case, Mike decided to pre-define the value as private -> ACL='private' (but it could be received from main as well)
+        * In this case, Mike decided to pre-define the value as private -> `ACL='private'` (but it could be received from main as well)
   * Print the bucket variable to display the information regarding the bucket that has been created -> print(bucket)
-  * **Outside of the create_s3bucket function definition block**, make the bucket_name variable receive the value via "sys.argv[1]" call -> bucketname = sys.argv[1]
+  * **Outside of the create_s3bucket function definition block**, make the bucket_name variable receive the value via runtime -> `bucketname = sys.argv[1]`
 * Afterwards:
-  * Put the main definition and function call in a try/except block, to catch and display errors
-  * -> try: (before def main) ; except Exception as e: print(e) (after def main)
-  * Ensure the code is running as the main application, not as imported file 
-  * -> if __name__ == '__main__': main() (there are 2 underscores before and after name and main) 
-
+  * Put the main definition and function call in a try/except block, to catch and display errors:
+  ``` 
+    try:
+      def main():
+      (...)
+    except
+  ```
+  * Ensure the code is running as the main application, not as imported file:  
+  ```
+    if __name__ == '__main__':
+      main() 
+  ``` 
 ### Project 3: Reusable and clean PowerShell code
 
 Coding to create a new Resource Group in Azure: 
 
-* Define the function "New-ResourceGroup"
+* Define the function -> `function New-ResourceGroup`
 * PowerShell (PS) has a [naming convention for its functions](https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.1) that dictates the `ApprovedVerb-SingleNoun` syntax
 * "Use a cmdletbinding to make it an advanced function"
 * [Cmdletbinding](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_cmdletbindingattribute?view=powershell-7.1) is a PS attribute that allows the function to operate as cmdlets compiled in C#
 * [Cmdlets](https://docs.microsoft.com/en-us/powershell/scripting/developer/cmdlet/cmdlet-overview?view=powershell-7.1), in turn, are lightweight commands, small scripts, based on .NET classes, intended to perform a single specific function  
 * Use the ["param" statement](https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.1#parameters) to define two mandatory parameters, separated by comma:
-  * rgName - Resource Group Name -> [parameter(Mandatory)] [string]$rgName,
-  * location - region where it will be located -> [parameter(Mandatory)] [string]$location,
+  * rgName - Resource Group Name ->
+   ```
+     [parameter(Mandatory)]
+     [string]$rgName,
+   ```
+  * location - region where it will be located -> 
+   ```
+      [parameter(Mandatory)]
+      [string]$location,
+   ```
   * **OBS: The parameters are read and stored in variables - in  PS variables begin with $**
-* Define a PS [splatting variable](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_splatting?view=powershell-7.1) named "params" -> $params = @{
-  * name -> 'Name' = $rgName
-  * location -> 'Location' = $location
+* Define a PS [splatting variable](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_splatting?view=powershell-7.1) named "params" -> 
+   ```
+     $params = @{
+       'Name' = $rgName
+       'Location' = $location
+     }
+   ```
+   
 * This variable is equivalent to a table/collection of values - in this case, all stored in individual variables  
 * When referred, those values will be passed to the command as a single unit. The purpose is to simplify the the cmdlet call
-* Call the standard PS cmdlet "New-AzResourceGroup" passing the "params" variable -> New-AzResourceGroup @params
+* Call the standard PS cmdlet "New-AzResourceGroup" passing the "params" variable -> `New-AzResourceGroup @params`
 * **OBS: Bumped into the error "Your Azure credentials have not been set up or have expired, please run Connect-AzAccount to set up your Azure credentials."**
-* **OBS (ctnd): Running "az login --use-device-code" didn't work, so I tried "Connect-AzAccount", which apparently did the same, but somehow worked to maintain my PS terminal in VS Code logged in so it could run the cmdlet** 
+* **OBS (ctnd): Running `az login --use-device-code` didn't work, so I tried `Connect-AzAccount`, which apparently did the same, but somehow worked to maintain my PS terminal in VS Code logged in so it could run the cmdlet** 
 
 ### Project 4: Linting in PowerShell and Python
 
 Python - pylint
 
-* Install pylint -> pip install pylint (had to reinstall mine)
+* Install pylint -> `pip install pylint` (had to reinstall mine)
 * OBS on pylint/Python and PATH
-* Run "pylint .\s3bucket.py"
+* Run `pylint .\s3bucket.py`
 * Added docstrings for module (script) and classes (main and create_s3bucket) 
 * Improved exception handling using stack tracing:
-  * Added "import logging"
-  * Changed from "except Exception" to "except SyntaxError"
-  * Changed from "print" to logging.exception"
-* Changed from "e" to "synterr" to conform to snake_case naming style
+  * Added `import logging`
+  * Changed from `except Exception` to `except SyntaxError`
+  * Changed from `print` to `logging.exception`
+* Changed from `e` to `synterr` to conform to snake_case naming style
 
 PowerShell - PSScryptAnalyzer
 
 * Create a new file linting.ps1 in the same directory as the file to be analyzed
-* Call "Invoke-ScriptAnalyzer -Path ."
-* Added "SupportsShouldProcess" as a parameter to cmdletbinding
-* Added an if statement to check for the location, using the ShouldProcess -> if ($pscmdlet.ShouldProcess('location')){
+* Run in VS code PS terminal `Invoke-ScriptAnalyzer -Path .`
+* Added `SupportsShouldProcess` as a parameter to cmdletbinding
+* Added an if statement to check for the location, using the ShouldProcess ->
+ ```if ($pscmdlet.ShouldProcess('location')){```
 * Moved the New-AzResourceGroup @params to inside the if block
 
 ### Project 5: Testing in PowerShell and Python
@@ -212,28 +233,46 @@ Unit Testing
 PowerShell - Pester
 
 * Describe to which PS function you're testing against -> 
-  * Describe "New-ResourceGroup" {
-    * $location = 'eastus2'
-    * $name = 'cloudskillsbootcamp'
+  ```
+     Describe "New-ResourceGroup" {
+       $location = 'eastus2'
+       $name = 'cloudskillsbootcamp'
+  ```
 * "It" is metadata for human readability regarding the test
 * $name | Should be 'cloudskillsbootcamp' checks if the variable name has a value of 'cloudskillsbootcamp' 
 
 Python - unittest
 
 * Import unittest library
-* Define a class of type TestCase -> "class TestS3(unittest.TestCase):"
+* Define a class of type TestCase -> `class TestS3(unittest.TestCase):`
 * Test for exact value for bucket name ->
-  * def test_bucket_name_value(self):
-    * bucket = 'saulolf-cloudskills87'
-    * self.assertEqual(bucket, 'saulolf-cloudskills87')
+  ```
+    def test_bucket_name_value(self):
+      bucket = 'saulolf-cloudskills87'
+      self.assertEqual(bucket, 'saulolf-cloudskills87')
+  ``` 
 * Do the same for region
 * Test for correct data type for bucket name - in this, expected string ->
-  * def test_bucket_name_is_string(self):
-    * bucket = 'saulolf-cloudskills87'
-    * self.assertTrue(type(bucket, str))
+  ```
+    def test_bucket_name_is_string(self):
+      bucket = 'saulolf-cloudskills87'
+      self.assertTrue(type(bucket, str))
+  ```
 * Do the same for region
 * Check if the test itself is running as main, instead of being imported ->
-  * if __name__ == '__main__':
-    * unittest.main()
-
+  ```
+    if __name__ == '__main__':
+     unittest.main()
+  ```
 ### Project 6: Documenting code
+
+Document the readme.md file, adding sections
+* Title
+* WIP
+* PowerShell Code
+* How to Use The PowerShell Code
+* Python Code
+* How to Use The Python Code
+* Examples
+* Testing
+* Contributors
