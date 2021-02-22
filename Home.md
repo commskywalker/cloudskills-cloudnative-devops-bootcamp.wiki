@@ -6,7 +6,7 @@ Each week's progress will be documented in its own dedicated page below:
 
 [Week 1: DevOps Fundamental Skills](https://github.com/commskywalker/cloudskills-cloudnative-devops-bootcamp/wiki/Week-1:-DevOps-Fundamental-Skills)
 
-Week 2: Scripting Like a Developer
+[Week 2: Scripting Like a Developer](https://github.com/commskywalker/cloudskills-cloudnative-devops-bootcamp/wiki/Week-2:-Scripting-Like-a-Developer)
 
 Week 3: Infrastructure as Code
 
