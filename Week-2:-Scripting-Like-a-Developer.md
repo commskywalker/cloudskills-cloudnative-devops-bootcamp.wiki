@@ -161,16 +161,16 @@ except SyntaxError as synterr:
 
 def create_s3bucket(b_name):
     """Initializes boto3 client, creates an s3 bucket and prints bucket info"""
-    s3_bucket=boto3.client(
+    s3_client=boto3.client(
         's3',
     )
 
-    bucket = s3_bucket.create_bucket(
+    s3_bucket = s3_client.create_bucket(
         Bucket=b_name,
         ACL='private',
     )
 
-    print(bucket)
+    print(s3_bucket)
 
 bucket_name = sys.argv[1]
 
@@ -207,26 +207,42 @@ try:
 except SyntaxError as synterr:
     logging.exception(synterr)
 ```
-**OBS2: Even though I used the SyntaxError exception, others could be used as well. In the example, the instructor used a generic one, but it resulted in linting warnings **
+**OBS2: Even though I used the SyntaxError exception, other [Python exceptions](https://docs.python.org/3/library/exceptions.html) could be used as well. In the example, the instructor used the generic `Exception`, but it resulted in linting warnings**
 
 3.3 Create_s3bucket function:
 
-* Define the create_s3bucket function, passing the argument (b_name) -> `def create_s3bucket(b_name)`
+3.3.1 Define the create_s3bucket function, passing the argument (b_name) -> `def create_s3bucket(b_name)`
 
-**OBS3: The variable `b_name` is used as argument instead of `bucket_name` because this one has a local context. Otherwise it would shadow the global one, resulting in linting warnings **
+**OBS3: The variable `b_name` is used as argument, instead of `bucket_name`, because this one has a local context. Otherwise it would shadow the global variable, resulting in linting warnings**
 
-* Connect to the client. The client is, from authentication perspective, what is used to connect to AWS
-  * **OBS: boto3 will look for AWS CLI's previously set up configuration parameters to use here**
-  * **Setting up the client:** 
-    * Define a variable "s3_bucket" to call the boto3 library client "boto3.client" -> `s3_bucket=boto3.client`
-    * Pass the resource used by client - in this case s3 -> `boto3.client('s3',)`
-  * **Use boto3's create_bucket function:**
-    * Define another variable "bucket" to call the boto3 "create_bucket" function from the previous variable -> `bucket = s3_bucket.create_bucket`
-    * boto3's function call requires key-values to be passed as arguments:
-      * Bucket, for the bucket name 
-        * In this case, it will receive from the variable "bucket_name" -> `Bucket=bucket_name`        
-      * ACL, for the access level (e.g.: private, public)
-        * In this case, Mike decided to pre-define the value as private -> `ACL='private'` (but it could be received from main as well)
+3.3.2 Connecting via low-level client 
+
+* The way chosen by Mike Levan for Boto3 to interact with AWS was using [low-level clients](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/clients.html). They provide low-level interfaces, with methods mapping almost 1:1 with AWS service APIs. An alternative would be to use higher-level interfaces known as [Resources](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html) 
+
+**OBS4: Boto3 will look for AWS CLI's previously set up configuration parameters (a.k.a. `aws configure`) to use here**
+
+* Initializing the client: 
+  * Define a variable (`s3_client`) to call the boto3 client interface -> `s3_client=boto3.client`
+  * Inform to which AWS Service this client corresponds to (in this case S3) -> `boto3.client('s3',)``
+```python3
+s3_client=boto3.client(
+        's3',
+    )
+```
+
+3.3.3 Calling the `create_bucket` method:
+
+* Define a variable (`s3_bucket`) to receive the call from boto3 `create_bucket` method from the previous variable -> `s3_bucket = s3_client.create_bucket`
+
+* As described in the [SDK documentation](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3.html#S3.Client.create_bucket), this method call accepts key-values to be passed as arguments:
+  * [REQUIRED] Bucket='string', for the bucket name 
+
+**OBS5: In this case, it will receive the string value from the variable `bucket_name` -> `Bucket=bucket_name`**
+
+  * ACL='string', for the access level (e.g.: private, public)
+
+**OBS6: In this case, Mike decided to pre-define the value as private -> `ACL='private'`
+
   * Print the bucket variable to display the information regarding the bucket that has been created -> print(bucket)
   * **Outside of the create_s3bucket function definition block**, make the bucket_name variable receive the value via runtime -> `bucketname = sys.argv[1]`
 * Afterwards:
