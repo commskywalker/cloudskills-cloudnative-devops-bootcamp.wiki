@@ -14,7 +14,9 @@ Follow below the course outline and the links for each week's page, with its doc
 - [x] Project 4: Setting up projects in GitHub
 - [x] Project 5: Setting up your first GitHub Action
 
-[Week 2: Scripting Like a Developer](https://github.com/commskywalker/cloudskills-cloudnative-devops-bootcamp/wiki/Week-2:-Scripting-Like-a-Developer):heavy_check_mark:
+[Week 2: Scripting Like a Developer](https://github.com/commskywalker/cloudskills-cloudnative-devops-bootcamp/wiki/Week-2:-Scripting-Like-a-Developer-%5BLecture%5D):heavy_check_mark:
+
+[Week 2: Scripting Like a Developer [Labs]](https://github.com/commskywalker/cloudskills-cloudnative-devops-bootcamp/wiki/Week-2:-Scripting-Like-a-Developer-%5BLabs%5D)
 
 - [x] Project 1: Setting up a dev environment from start to finish
 - [x] Project 2: Reusable and clean Python code
@@ -22,6 +24,8 @@ Follow below the course outline and the links for each week's page, with its doc
 - [x] Project 4: Linting in PowerShell and Python
 - [x] Project 5: Testing in PowerShell and Python
 - [x] Project 6: Documenting Code
+
+
 
 Week 3: Infrastructure as Code
 
