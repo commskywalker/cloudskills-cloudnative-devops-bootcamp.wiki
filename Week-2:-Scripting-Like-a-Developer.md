@@ -1,10 +1,85 @@
 Date: February 17th 2021
 
-## Lecture
+## :blue_book: Lecture - Developer Theory :blue_book:
 
-Objective: Core developer theory for DEvOps and how to code like a developer
+Objective: Core developer theory for DevOps and how to code like a developer
 
-### Billing Management
+### 1. Managing IaC (Infrastructure as Code) - Immutable x Mutable
+
+Immutable | Mutable
+------------ | -------------
+Based on a state, which if basically metadata about an environment/workload | Code works independently
+If you change a resource, it will check consistency against the state. If not consistent, the IaC management tool will discard the changes, reverting back to the defined state | Run the code as much as you want and it will not impose restrictions - it will provision/deprovision the resources as per that particular execution
+Example: Terraform | Example: Ansible
+
+Good video from Hashicorp explaning [Mutable x Immutable](https://www.hashicorp.com/resources/what-is-mutable-vs-immutable-infrastructure)
+
+### 2. Declarative x Imperative
+
+Declarative | Imperative
+------------ | -------------
+Describe the outcome | Explicit the instructions
+Tell me what to do, not how to do it | Tell me how to do it
+Examples: Terrraform, Cloudformation, Go | Examples: Java, C#, C++
+
+**OBS: Python is considered both declarative and imperative**
+
+### 3. Procedural x Object Oriented Programming (OOP) x Functional
+
+* **OOP:** A programming paradigm based on the concept of objects, which may contain data, in the form of fields, often known as attributes; and code, in the form of procedures, often known as methods. A blueprint, with reusable simple pieces of code.   
+
+* **Functional:** A programming paradigm that treats computation as the evaluation of mathematical functions and avoids changing-state and mutable data. Like a mathematical function. A solution for a problem that is easily expressed in terms of functions. Examples: Mathematical operations, AI, pattern matching.
+
+* **Procedural:** A programming paradigm, derived from structured programming, based upon the concept of the procedure call. Procedures, also known as routines, subroutines, or functions, simply contain a series of computational steps to be carried out.
+
+Declarative | Imperative
+------------ | -------------
+Functional and OOP | Procedural and OOP
+
+### 4. Idempotence
+
+* Property of certain operations in mathematics and computer science whereby they can be applied multiple times without changing the result beyond the initial application: 
+  * Making the same call again doesn't change the result 
+  * Making multiple identical requests has the same effect of a single request
+
+### 5. Testing Code
+
+**Unit Tests**
+Tests that verify the functionality of a specific section of code, usually at the function level. In an object-oriented environment, this is usually at the class level, and the minimal unit tests include the constructors and destructors.
+
+For Python we use [unittest](https://docs.python.org/3/library/unittest.html) library and for PowerShell we use the Pester[](https://pester.dev/) framework.
+
+**Mock Tests**
+An approach to unit test that allows you to make assertions (confirmations). It allows you to replace parts of your system under test with mock objects and make assertions about how they have been used.
+
+In Python, we use the [unittest.mock](https://docs.python.org/3/library/unittest.mock.html) library.
+
+**Regression Tests**
+Focuses on finding defects after a major code change has occurred. Specifically, it seeks to uncover software regressions, as degraded or lost features, including old bugs that have come back. Such regressions occur whenever software functionality that was previously working correctly, stops working as intended. Typically, regressions occur as an unintended consequence of program changes, when the newly developed part of the software collides with the previously existing code.
+
+**Linting**
+Checks the code for syntax errors
+
+**TDD - Test Driven Development**
+Writing tests prior to code itself
+
+### Q&A
+
+Terratest - Framework to unit/mock test your Terraform code using Go
+
+Terraform (IaC - Provisioning) x Ansible (Configuration Management) 
+
+PSScriptAnalyzer - Linter for PowerShell (PS)
+
+Pester - Testing Terraform with PS
+
+One repo (application) per module
+
+Avoid learning two languages in parallel 
+
+## :computer: Preparing Your Dev Environment :computer:
+
+### 1. Billing Management
 
 Setting up billing budgets for AWS and Azure account
 
@@ -18,11 +93,11 @@ Billing Month, USD 20, 50%, 75%, 90%
 
 **OBS: Alert e-mail didn't work using @gmail.com, only the Microsoft account used to register on Azure.**
 
-### Setting up Azure and AWS CLIs
+### 2. Setting up Azure and AWS CLIs
 
 **Azure:** https://docs.microsoft.com/pt-br/cli/azure/install-azure-cli
 
-After installing, open Powershell and type "az login" and enter
+After installing, open Powershell and type `az login` and enter
 
 **OBS: If you need to login using a different browser/window/Microsoft account:**
 * Cancel the command (CTRL+C) and press "s"
@@ -46,73 +121,7 @@ After that, open PowerShell and type `aws configure` and enter
 * Default region name (used us-east-1)
 * Default output format (used none)
 
-## Developer Theory 
-
-### Immutable x Mutable
-
-Immutable: Manage IaC (Infrastructure as a Code) based on a state, which if basically metadata about an environment/workload.
-
-If you change a resource, it will check consistency against the state, and if not consistent, the IaC management tool will discard the changes, reverting back to the defined state.
-
-Example: Terraform
-
-Mutable: Manage IaC (Infrastructure as a Code) using code that works independently - that is, you can run the code as much as you want and it will not impose restrictions - it will provision/deprovision the resources as per that particular execution 
-
-Example: Ansible
-
-### Declarative x Imperative
-
-**Declarative:** Describe the outcome. Tell me what to do, not how to do it. 
-
-Examples: Terrraform, Cloudformation, Go
-
-**Imperative:** Explicit the instructions. Tell me how to do it.
-
-Examples: Java, C#, C++
-
-**OBS: Python is considered both declarative and imperative**
-
-### Procedural x Object Oriented Programming (OOP) x Functional
-
-* **OOP:** Defining classes, objects and methods. Reusable, simple pieces of code. A blueprint.
-
-* **Functional:** Like a mathematical function. A solution for a problem that is easily expressed in terms of functions. Mathematical operations, AI, pattern matching.
-
-* **Procedural:** A set of steps. When you want to divide a process into procedures.
-
-Imperative: Procedural and OOP
-
-Declarative: Functional and OOP
-
-### Idempotence
-
-* Make the same call without the result changing
-* Making multiple identical requests has the same effect of a single request
-
-### Testing: Regression, Unit and Mock
-
-* Unit - Tests a specific component or functionality
-* Mock - An approach to unit testing  (e.g.: An assertion, a confirmation)
-* Regression - Confirms if recent change affects existing features
-* Linting - Checking the code for syntax errors
-
-TDD - Test Driven Development - Writing tests prior to code itself
-
-### Q&A
-
-Terratest - Framework to unit/mock test your Terraform code using Go
-
-Terraform (IaC - Provisioning) x Ansible (Configuration Management) 
-
-PSScriptAnalyzer - Linter for PowerShell (PS)
-
-Pester - Testing Terraform with PS
-
-One repo (application) per module
-
-Do not learn two languages in parallel 
-
-## Labs
+## :muscle: Labs :muscle:
 
 The practical component this week included working through the following six projects:
 
@@ -125,7 +134,9 @@ The practical component this week included working through the following six pro
 
 ### Project 2: Reusable and clean Python code
 
-Pre-requisites:
+Objective: Using Python and Boto3 with functional programming (main function calling another function) to create an AWS S3 bucket
+
+**Pre-requisites:**
 
 * Clone this repo locally, create folders Week2 > Python, create s3.bucket.py
 * Install pylint linter extension (suggested by VS Code)
@@ -133,44 +144,9 @@ Pre-requisites:
 * Upgraded pip version (found permission error)
 * Install boto3 library - run in VS Code `pip install boto3`
 
-Coding to create a new AWS S3 bucket: 
+**Python Code (post linting):**
 
-* Used functional programming (main function calling create_s3bucket function)
-* Import boto3 (to call upon AWS resources) and sys (to receive arguments at runtime)
-* Define the main function -> `def main():`
-* Call the create_s3buket function, passing the bucket_name variable as argument -> `create_s3buket(bucket_name)`
-  * This variable will receive the bucket name value, later on, via user input in the main function call
-* Define the create_s3bucket function, passing the argument (bucket_name) as above. Then:
-  * Connect to the client. The client is, from authentication perspective, what is used to connect to AWS
-  * **OBS: boto3 will look for AWS CLI's previously set up configuration parameters to use here**
-  * **Setting up the client:** 
-    * Define a variable "s3_bucket" to call the boto3 library client "boto3.client" -> `s3_bucket=boto3.client`
-    * Pass the resource used by client - in this case s3 -> `boto3.client('s3',)`
-  * **Use boto3's create_bucket function:**
-    * Define another variable "bucket" to call the boto3 "create_bucket" function from the previous variable -> `bucket = s3_bucket.create_bucket`
-    * boto3's function call requires key-values to be passed as arguments:
-      * Bucket, for the bucket name 
-        * In this case, it will receive from the variable "bucket_name" -> `Bucket=bucket_name`        
-      * ACL, for the access level (e.g.: private, public)
-        * In this case, Mike decided to pre-define the value as private -> `ACL='private'` (but it could be received from main as well)
-  * Print the bucket variable to display the information regarding the bucket that has been created -> print(bucket)
-  * **Outside of the create_s3bucket function definition block**, make the bucket_name variable receive the value via runtime -> `bucketname = sys.argv[1]`
-* Afterwards:
-  * Put the main definition and function call in a try/except block, to catch and display errors:
-  ``` 
-    try:
-      def main():
-      (...)
-    except
-  ```
-  * Ensure the code is running as the main application, not as imported file:  
-  ```
-    if __name__ == '__main__':
-      main() 
-  ``` 
-
-After all ready, it should look like this:
-```
+```python3
 """This script creates a private AWS S3 bucket using Boto3 client.
    It expects user input for bucket name (must be globally unique)
    Note: In order to properly execute, the AWS CLI must be configured -> aws configure"""
@@ -206,6 +182,47 @@ if __name__ == '__main__':
     main()
 
 ```
+
+Explaining The Code: 
+
+* Imported required libraries:
+  * sys - to receive arguments at runtime
+  * logging - to improve exception traceability
+  * boto3 - to call upon AWS resources
+* Define the main function -> `def main():`
+* Call the create_s3buket function, passing the bucket_name variable as argument -> `create_s3buket(bucket_name)`
+  * This variable will receive the bucket name value, later on, via user input in the main function call
+* Define the create_s3bucket function, passing the argument (bucket_name) as above. Then:
+  * Connect to the client. The client is, from authentication perspective, what is used to connect to AWS
+  * **OBS: boto3 will look for AWS CLI's previously set up configuration parameters to use here**
+  * **Setting up the client:** 
+    * Define a variable "s3_bucket" to call the boto3 library client "boto3.client" -> `s3_bucket=boto3.client`
+    * Pass the resource used by client - in this case s3 -> `boto3.client('s3',)`
+  * **Use boto3's create_bucket function:**
+    * Define another variable "bucket" to call the boto3 "create_bucket" function from the previous variable -> `bucket = s3_bucket.create_bucket`
+    * boto3's function call requires key-values to be passed as arguments:
+      * Bucket, for the bucket name 
+        * In this case, it will receive from the variable "bucket_name" -> `Bucket=bucket_name`        
+      * ACL, for the access level (e.g.: private, public)
+        * In this case, Mike decided to pre-define the value as private -> `ACL='private'` (but it could be received from main as well)
+  * Print the bucket variable to display the information regarding the bucket that has been created -> print(bucket)
+  * **Outside of the create_s3bucket function definition block**, make the bucket_name variable receive the value via runtime -> `bucketname = sys.argv[1]`
+* Afterwards:
+  * Put the main definition and function call in a try/except block, to catch and display errors:
+  ``` 
+    try:
+      def main():
+      (...)
+    except
+  ```
+  * Ensure the code is running as the main application, not as imported file:  
+  ```
+    if __name__ == '__main__':
+      main() 
+  ``` 
+
+After all ready, it should look like this:
+
 
 
 ### Project 3: Reusable and clean PowerShell code
