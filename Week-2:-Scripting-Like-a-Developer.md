@@ -193,7 +193,7 @@ import boto3
 
 3.2 Main function:
 * Define the main function -> `def main():`
-* Call the create_s3buket function, passing the bucket_name variable as argument -> `create_s3buket(bucket_name)`
+* Call the create_s3bucket function, passing the `bucket_name` variable as argument -> `create_s3bucket(bucket_name)`
 
 **OBS1: This variable will receive the bucket name value, later on, via user input in the main function call**
 
@@ -207,11 +207,11 @@ try:
 except SyntaxError as synterr:
     logging.exception(synterr)
 ```
-**OBS2: Even though I used the SyntaxError exception, other [Python exceptions](https://docs.python.org/3/library/exceptions.html) could be used as well. In the example, the instructor used the generic `Exception`, but it resulted in linting warnings**
+**OBS2: Even though I used the SyntaxError exception, other [Python exceptions](https://docs.python.org/3/library/exceptions.html) could be used as well. In the example, the instructor used the generic `Exception`, but it resulted in linting warnings for using too much generic exception**
 
 3.3 Create_s3bucket function:
 
-3.3.1 Define the create_s3bucket function, passing the argument (b_name) -> `def create_s3bucket(b_name)`
+3.3.1 Define the create_s3bucket function, passing the argument `(b_name)` -> `def create_s3bucket(b_name)`
 
 **OBS3: The variable `b_name` is used as argument, instead of `bucket_name`, because this one has a local context. Otherwise it would shadow the global variable, resulting in linting warnings**
 
@@ -243,13 +243,13 @@ s3_client=boto3.client(
 
 **OBS6: This is an optional parameter that Mike chose to pre-define the value -> `ACL='private'`
 
-3.3.4 Print the method response output:
+3.3.4 Print the method call response:
 
 * Print the `s3_bucket` variable to display the create call response -> `print(s3_bucket)`
 
-**OBS7: If succeeded, it should print the information regarding the bucket created. However, in this case, we didn't provide exception handling, in case the bucket can't be created. [This page](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/error-handling.html?highlight=exception) ilustrates how to implement that at low-level client.  
+**OBS7: If succeeded, it should print the information regarding the bucket created. However, it is important to notice that, in this case, we didn't provide exception handling - therefore it's not clear what would happen should the creation fail. [This page](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/error-handling.html?highlight=exception) ilustrates how to implement that error handling at low-level client.  
 
-create_s3bucket should look like:
+With the previous steps completed, the create_s3bucket should look like this:
 ```python3
 def create_s3bucket(b_name):
     """Initializes boto3 client, creates an s3 bucket and prints bucket info"""
@@ -268,7 +268,7 @@ def create_s3bucket(b_name):
 
 3.4 Receive `bucket_name` from user input via runtime -> `bucket_name = sys.argv[1]`
 
-3.5 Ensure the code is running as the main application, not as imported file:  
+3.5 Ensure the code is running as the main application, not as an imported file:  
 ```python3
 if __name__ == '__main__':
     main()
