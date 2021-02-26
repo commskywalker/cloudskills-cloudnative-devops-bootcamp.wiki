@@ -241,13 +241,13 @@ s3_client=boto3.client(
 
   * ACL='string', for the access level (e.g.: private, public)
 
-**OBS6: This is an optional parameter that Mike chose to pre-define the value -> `ACL='private'`
+**OBS6: This is an optional parameter that Mike chose to pre-define the value -> `ACL='private'`**
 
 3.3.4 Print the method call response:
 
 * Print the `s3_bucket` variable to display the create call response -> `print(s3_bucket)`
 
-**OBS7: If succeeded, it should print the information regarding the bucket created. However, it is important to notice that, in this case, we didn't provide exception handling - therefore it's not clear what would happen should the creation fail. [This page](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/error-handling.html?highlight=exception) ilustrates how to implement that error handling at low-level client.  
+**OBS7: If succeeded, it should print the information regarding the bucket created. However, it is important to notice that, in this case, we didn't provide exception handling - therefore it's not clear what would happen should the creation fail. [This page](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/error-handling.html?highlight=exception) ilustrates how to implement that error handling at low-level client.**
 
 With the previous steps completed, the create_s3bucket should look like this:
 ```python3
