@@ -63,7 +63,7 @@ Checks the code for syntax errors
 **TDD - Test Driven Development**
 Writing tests prior to code itself
 
-### Q&A
+### 6. Q&A
 
 Terratest - Framework to unit/mock test your Terraform code using Go
 
@@ -83,15 +83,11 @@ Avoid learning two languages in parallel
 
 Setting up billing budgets for AWS and Azure account
 
-**AWS:** Billing > Budgets > Create a new budget > Cost budget
-
-Monthly, USD 20, 50%, 75%, 90%
-
-**Azure:** Cost Management + Billing > Cost Management > Budgets > Add
-
-Billing Month, USD 20, 50%, 75%, 90%
-
-**OBS: Alert e-mail didn't work using @gmail.com, only the Microsoft account used to register on Azure.**
+AWS | Azure
+------------ | -------------
+Billing > Budgets > Create a new budget > Cost budget | Cost Management + Billing > Cost Management > Budgets > Add
+Monthly, USD 20, 50%, 75%, 90% | Billing Month, USD 20, 50%, 75%, 90%
+No surprises here :) | **OBS: Alert e-mail didn't work using @gmail.com, only the Microsoft account used to register on Azure.**
 
 ### 2. Setting up Azure and AWS CLIs
 
@@ -134,9 +130,9 @@ The practical component this week included working through the following six pro
 
 ### Project 2: Reusable and clean Python code
 
-Objective: Using Python and Boto3 with functional programming (main function calling another function) to create an AWS S3 bucket
+Objective: Using Python and [Boto3 SDK](https://boto3.amazonaws.com/v1/documentation/api/latest/index.html) with functional programming (main function calling another function) to create an AWS S3 bucket
 
-**Pre-requisites:**
+**1. Pre-requisites:**
 
 * Clone this repo locally, create folders Week2 > Python, create s3.bucket.py
 * Install pylint linter extension (suggested by VS Code)
@@ -144,7 +140,7 @@ Objective: Using Python and Boto3 with functional programming (main function cal
 * Upgraded pip version (found permission error)
 * Install boto3 library - run in VS Code `pip install boto3`
 
-**Python Code (post linting):**
+**2. Python Code (post linting):**
 
 ```python3
 """This script creates a private AWS S3 bucket using Boto3 client.
@@ -183,17 +179,43 @@ if __name__ == '__main__':
 
 ```
 
-Explaining The Code: 
+**3. Explaining The Code:** 
 
-* Imported required libraries:
+3.1 Imported required libraries:
   * sys - to receive arguments at runtime
   * logging - to improve exception traceability
   * boto3 - to call upon AWS resources
+```python3
+import sys
+import logging
+import boto3
+```
+
+3.2 Main function:
 * Define the main function -> `def main():`
 * Call the create_s3buket function, passing the bucket_name variable as argument -> `create_s3buket(bucket_name)`
-  * This variable will receive the bucket name value, later on, via user input in the main function call
-* Define the create_s3bucket function, passing the argument (bucket_name) as above. Then:
-  * Connect to the client. The client is, from authentication perspective, what is used to connect to AWS
+
+**OBS1: This variable will receive the bucket name value, later on, via user input in the main function call**
+
+* Enclosure the main function call with try/except block:
+```python3
+try:
+    def main():
+        """Main function"""
+        create_s3bucket(bucket_name)
+
+except SyntaxError as synterr:
+    logging.exception(synterr)
+```
+**OBS2: Even though I used the SyntaxError exception, others could be used as well. In the example, the instructor used a generic one, but it resulted in linting warnings **
+
+3.3 Create_s3bucket function:
+
+* Define the create_s3bucket function, passing the argument (b_name) -> `def create_s3bucket(b_name)`
+
+**OBS3: The variable `b_name` is used as argument instead of `bucket_name` because this one has a local context. Otherwise it would shadow the global one, resulting in linting warnings **
+
+* Connect to the client. The client is, from authentication perspective, what is used to connect to AWS
   * **OBS: boto3 will look for AWS CLI's previously set up configuration parameters to use here**
   * **Setting up the client:** 
     * Define a variable "s3_bucket" to call the boto3 library client "boto3.client" -> `s3_bucket=boto3.client`
