@@ -1,25 +1,23 @@
 Date: February 10th 2021
 
-## Lecture
+## :blue_book: Lecture :blue_book:
 
-The lecture for week one of the bootcamp covered fundamental DevOps skills and behaviours.
+Fundamental DevOps skills and behaviours.
 
-Some of the key talking points discussed by Michael Levan covered the following topics.
-
-### Required security skills:
+### 1. Required security skills:
 
 * Static code analysis - Linters etc
 * Unit test - Confirms code is doing what it is supposed to be doing
 * Performance test - Speed of application
 
-### Command-Line (CLI):
+### 2. Command-Line (CLI):
 
 * Should be a cmd line wizard
 * Azure CLI
 * AWS CLI
 * CLI tool is just a middleman to an API
 
-### Version/Source Control:
+### 3. Version/Source Control:
 
 * Place to store code
 * Version control == mange versions
@@ -31,20 +29,20 @@ Some of the key talking points discussed by Michael Levan covered the following 
 Distributed Version control:
 * GitHub
 
-### CI/CD:
+### 4. CI/CD:
 
 * Build, test, and create an artifact out of the code to be used in deployment
 * Deploy the code simply
 * Continuous Delivery: Allows you to automatically deploy code daily, weekly, hourly, etc.
 * Continuous Deployment: Auto-Deploy each time you commit code
 
-### References:
+### 5. References:
 
  - [ ] The Phoenix Project
  - [ ] The DevOps Handbook
  - [ ] Accelerate
 
-Mike Pfeiffer presented some extremely important non-technical points that are essential in succeeding in a high performing team:
+### 6. Behaviour:
 
 * Leadership and communication are going to be the bridge to success.
 * Have a clear vision and principles to live by.
@@ -57,7 +55,7 @@ Mike Pfeiffer presented some extremely important non-technical points that are e
   * Do they document their **principles**?
   * Research the company I want to work at.
 
-### CloudSkills Guiding Principles and Winning Patterns:
+### 7. CloudSkills Guiding Principles and Winning Patterns:
 
 ![Cloudskills Guiding Principles](https://user-images.githubusercontent.com/57694018/108438322-cd656080-722d-11eb-9c5c-d74f522ea7a4.png)
 
@@ -66,7 +64,7 @@ Mike Pfeiffer presented some extremely important non-technical points that are e
 * In the issue comment, upload the image
 * Insert the image by pasting the URL in the field
 
-## Labs
+## :muscle: Labs :muscle:
 
 The practical component this week included working through the following five projects:
 
