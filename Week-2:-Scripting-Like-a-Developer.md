@@ -241,27 +241,38 @@ s3_client=boto3.client(
 
   * ACL='string', for the access level (e.g.: private, public)
 
-**OBS6: In this case, Mike decided to pre-define the value as private -> `ACL='private'`
+**OBS6: This is an optional parameter that Mike chose to pre-define the value -> `ACL='private'`
 
-  * Print the bucket variable to display the information regarding the bucket that has been created -> print(bucket)
-  * **Outside of the create_s3bucket function definition block**, make the bucket_name variable receive the value via runtime -> `bucketname = sys.argv[1]`
-* Afterwards:
-  * Put the main definition and function call in a try/except block, to catch and display errors:
-  ``` 
-    try:
-      def main():
-      (...)
-    except
-  ```
-  * Ensure the code is running as the main application, not as imported file:  
-  ```
-    if __name__ == '__main__':
-      main() 
-  ``` 
+3.3.4 Print the method response output:
 
-After all ready, it should look like this:
+* Print the `s3_bucket` variable to display the create call response -> `print(s3_bucket)`
 
+**OBS7: If succeeded, it should print the information regarding the bucket created. However, in this case, we didn't provide exception handling, in case the bucket can't be created. [This page](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/error-handling.html?highlight=exception) ilustrates how to implement that at low-level client.  
 
+create_s3bucket should look like:
+```python3
+def create_s3bucket(b_name):
+    """Initializes boto3 client, creates an s3 bucket and prints bucket info"""
+    s3_client=boto3.client(
+        's3',
+    )
+
+    s3_bucket = s3_client.create_bucket(
+        Bucket=b_name,
+        ACL='private',
+    )
+
+    print(s3_bucket)
+
+```
+
+3.4 Receive `bucket_name` from user input via runtime -> `bucket_name = sys.argv[1]`
+
+3.5 Ensure the code is running as the main application, not as imported file:  
+```python3
+if __name__ == '__main__':
+    main()
+``` 
 
 ### Project 3: Reusable and clean PowerShell code
 
