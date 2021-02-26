@@ -104,7 +104,7 @@ except SyntaxError as synterr:
 
 * Initializing the client: 
   * Define a variable (`s3_client`) to call the boto3 client interface -> `s3_client=boto3.client`
-  * Inform to which AWS Service this client corresponds to (in this case S3) -> `boto3.client('s3',)``
+  * Inform to which AWS Service this client corresponds to (in this case S3) -> `boto3.client('s3',)`
 ```python3
 s3_client=boto3.client(
         's3',
@@ -157,13 +157,49 @@ if __name__ == '__main__':
 
 ### Project 3: Reusable and clean PowerShell code
 
-Coding to create a new Resource Group in Azure: 
+Objective: Using [PowerShell (PS)](https://docs.microsoft.com/pt-br/powershell/scripting/overview?view=powershell-7.1) with OOP to create a new Resource Group in Azure
+
+**1. PowerShell Code (post linting):**
+
+```pwsh
+function New-ResourceGroup {
+    [cmdletbinding(SupportsShouldProcess)]
+    param (
+        [parameter(Mandatory)]
+        [string]$rgName,
+
+        [parameter(Mandatory)]
+        [string]$location
+    )
+    $params = @{
+        'Name' = $rgName
+        'Location' = $location
+    }
+    if ($pscmdlet.ShouldProcess('location')){
+        New-AzResourceGroup @params
+    }
+}
+```
+
+**2. Explaining The Code:** 
+
+2.1 New-ResourceGroup function:
 
 * Define the function -> `function New-ResourceGroup`
-* PowerShell (PS) has a [naming convention for its functions](https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.1) that dictates the `ApprovedVerb-SingleNoun` syntax
+
+**OBS1:[A function in PowerShell](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions?view=powershell-7.1) is a list of statements, it can be as complex as a cmdlet or an application program, and also accepts parameters.**
+
+**OBS2:[Cmdlets](https://docs.microsoft.com/en-us/powershell/scripting/developer/cmdlet/cmdlet-overview?view=powershell-7.1), are lightweight commands, small scripts, based on .NET classes, intended to perform a single specific function**
+
+**OBS3: PowerShell has a [naming convention for its functions](https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.1) that dictates the `ApprovedVerb-SingleNoun` syntax**
+
+2.2 Cmdletbinding:
+
+
+
 * "Use a cmdletbinding to make it an advanced function"
 * [Cmdletbinding](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_cmdletbindingattribute?view=powershell-7.1) is a PS attribute that allows the function to operate as cmdlets compiled in C#
-* [Cmdlets](https://docs.microsoft.com/en-us/powershell/scripting/developer/cmdlet/cmdlet-overview?view=powershell-7.1), in turn, are lightweight commands, small scripts, based on .NET classes, intended to perform a single specific function  
+  
 * Use the ["param" statement](https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.1#parameters) to define two mandatory parameters, separated by comma:
   * rgName - Resource Group Name ->
    ```
