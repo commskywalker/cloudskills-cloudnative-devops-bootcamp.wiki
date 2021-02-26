@@ -2,31 +2,33 @@
 
 The idea is to document as much information as possible regarding lectures and labs covered in this [10 Week Devops Azure and AWS Bootcamp](https://cloudskills.io/courses/cloud-native).
 
+The lead instructor is [Michael Levan](https://cloudskills.io/contributors/michael-levan), aided by [Mike Pfeiffer](https://cloudskills.io/contributors/mike-pfeiffer) and [Luke Orellana](https://cloudskills.io/contributors/luke-orellana)
+
 Follow below the course outline and the links for each week's page, with its documented progress:
 
-[Week 1: DevOps Fundamental Skills](https://github.com/commskywalker/cloudskills-cloudnative-devops-bootcamp/wiki/Week-1:-DevOps-Fundamental-Skills)
+[Week 1: DevOps Fundamental Skills](https://github.com/commskywalker/cloudskills-cloudnative-devops-bootcamp/wiki/Week-1:-DevOps-Fundamental-Skills):heavy_check_mark:
 
-* Project 1: Getting started with GitHub
-* Project 2: Setting up your first Azure environment
-* Project 3: Setting up your first AWS environment
-* Project 4: Setting up projects in GitHub
-* Project 5: Setting up your first GitHub Action
+- [x] Project 1: Getting started with GitHub
+- [x] Project 2: Setting up your first Azure environment
+- [x] Project 3: Setting up your first AWS environment
+- [x] Project 4: Setting up projects in GitHub
+- [x] Project 5: Setting up your first GitHub Action
 
-[Week 2: Scripting Like a Developer](https://github.com/commskywalker/cloudskills-cloudnative-devops-bootcamp/wiki/Week-2:-Scripting-Like-a-Developer)
+[Week 2: Scripting Like a Developer](https://github.com/commskywalker/cloudskills-cloudnative-devops-bootcamp/wiki/Week-2:-Scripting-Like-a-Developer):heavy_check_mark:
 
-* Project 1: Setting up a dev environment from start to finish
-* Project 2: Reusable and clean Python code
-* Project 3: Reusable and clean PowerShell code
-* Project 4: Linting in PowerShell and Python
-* Project 5: Testing in PowerShell and Python
-* Project 6: Documenting Code
+- [x] Project 1: Setting up a dev environment from start to finish
+- [x] Project 2: Reusable and clean Python code
+- [x] Project 3: Reusable and clean PowerShell code
+- [x] Project 4: Linting in PowerShell and Python
+- [x] Project 5: Testing in PowerShell and Python
+- [x] Project 6: Documenting Code
 
 Week 3: Infrastructure as Code
 
-* Project 1: Building an ARM template for Virtual Machine deployment in Azure
-* Project 2: Building a Terraform module to create a virtual network in AWS
-* Project 3: Testing infrastructure-as-code
-* Project 4: Intro to Azure Bicep
+- [ ] Project 1: Building an ARM template for Virtual Machine deployment in Azure
+- [ ] Project 2: Building a Terraform module to create a virtual network in AWS
+- [ ] Project 3: Testing infrastructure-as-code
+- [ ] Project 4: Intro to Azure Bicep
 
 Week 4: GitHub and Source Control
 
@@ -86,3 +88,6 @@ Week 10: Where To Go From Here (Career-Prep)
 * What to showcase (GitHub profile, LinkedIn, etc.)
 * Coding interviews for Cloud Engineers
 * Case Study: How to get Thousands of Follows on Twitter and LinkedIn
+
+## Contributors
+1. Commskywalker
