@@ -2,18 +2,18 @@
 
 The practical component this week included working through the following six projects:
 
-### Project 1: Setting up a dev environment
+## Project 1: Setting up a dev environment
 
 * Setting up Visual Studio Code onde Windows 10
 * Install PS and Python Extensions
 * Install VS Code "One Dark Pro" and "Hackpot" themes
 * Request access/Create to GitHub Codespaces (same as VS Code, but online)
 
-### Project 2: Reusable and clean Python code
+## Project 2: Reusable and clean Python code
 
 Objective: Using Python and [Boto3 SDK](https://boto3.amazonaws.com/v1/documentation/api/latest/index.html) with functional programming (main function calling another function) to create an AWS S3 bucket
 
-**1. Pre-requisites:**
+### 1. Pre-requisites:
 
 * Clone this repo locally, create folders Week2 > Python, create s3.bucket.py
 * Install pylint linter extension (suggested by VS Code)
@@ -21,7 +21,7 @@ Objective: Using Python and [Boto3 SDK](https://boto3.amazonaws.com/v1/documenta
 * Upgraded pip version (found permission error)
 * Install boto3 library - run in VS Code `pip install boto3`
 
-**2. Python Code (post linting):**
+### 2. Python Code (post linting):
 
 ```python3
 """This script creates a private AWS S3 bucket using Boto3 client.
@@ -60,9 +60,9 @@ if __name__ == '__main__':
 
 ```
 
-**3. Explaining The Code:** 
+### 3. Explaining The Code
 
-3.1 Imported required libraries:
+**3.1 Imported required libraries:**
   * sys - to receive arguments at runtime
   * logging - to improve exception traceability
   * boto3 - to call upon AWS resources
@@ -72,7 +72,7 @@ import logging
 import boto3
 ```
 
-3.2 Main function:
+**3.2 Main function:**
 * Define the main function -> `def main():`
 * Call the create_s3bucket function, passing the `bucket_name` variable as argument -> `create_s3bucket(bucket_name)`
 
@@ -90,7 +90,7 @@ except SyntaxError as synterr:
 ```
 **OBS2: Even though I used the SyntaxError exception, other [Python exceptions](https://docs.python.org/3/library/exceptions.html) could be used as well. In the example, the instructor used the generic `Exception`, but it resulted in linting warnings for using too much generic exception**
 
-3.3 Create_s3bucket function:
+**3.3 Create_s3bucket function:**
 
 3.3.1 Define the create_s3bucket function, passing the argument `(b_name)` -> `def create_s3bucket(b_name)`
 
@@ -128,7 +128,7 @@ s3_client=boto3.client(
 
 * Print the `s3_bucket` variable to display the create call response -> `print(s3_bucket)`
 
-**OBS7: If succeeded, it should print the information regarding the bucket created. However, it is important to notice that, in this case, we didn't provide exception handling - therefore it's not clear what would happen should the creation fail. [This page](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/error-handling.html?highlight=exception) ilustrates how to implement that error handling at low-level client.**
+If succeeded, it should print the information regarding the bucket created. However, it is important to notice that, in this case, we didn't provide exception handling - therefore it's not clear what would happen should the creation fail. [This page](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/error-handling.html?highlight=exception) ilustrates how to implement that error handling at low-level client.
 
 With the previous steps completed, the create_s3bucket should look like this:
 ```python3
@@ -147,19 +147,19 @@ def create_s3bucket(b_name):
 
 ```
 
-3.4 Receive `bucket_name` from user input via runtime -> `bucket_name = sys.argv[1]`
+**3.4 Receive `bucket_name` from user input via runtime -> `bucket_name = sys.argv[1]`**
 
-3.5 Ensure the code is running as the main application, not as an imported file:  
+**3.5 Ensure the code is running as the main application, not as an imported file:**  
 ```python3
 if __name__ == '__main__':
     main()
 ``` 
 
-### Project 3: Reusable and clean PowerShell code
+## Project 3: Reusable and clean PowerShell code
 
 Objective: Using [PowerShell (PS)](https://docs.microsoft.com/pt-br/powershell/scripting/overview?view=powershell-7.1) with OOP to create a new Resource Group in Azure
 
-**1. PowerShell Code (post linting):**
+### 1. PowerShell Code (post linting):
 
 ```pwsh
 function New-ResourceGroup {
@@ -181,25 +181,26 @@ function New-ResourceGroup {
 }
 ```
 
-**2. Explaining The Code:** 
+### 2. Explaining The Code: 
 
-2.1 New-ResourceGroup function:
+**2.1 New-ResourceGroup function:**
 
 * Define the function -> `function New-ResourceGroup`
 
-**OBS1:[A function in PowerShell](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions?view=powershell-7.1) is a list of statements, it can be as complex as a cmdlet or an application program, and also accepts parameters.**
+[A function in PowerShell](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions?view=powershell-7.1) is a list of statements that can accepts parameters, and can be as complex as a cmdlet or an application program. [Cmdlets](https://docs.microsoft.com/en-us/powershell/scripting/developer/cmdlet/cmdlet-overview?view=powershell-7.1), are lightweight commands, small scripts, based on .NET classes, intended to perform a single specific function
 
-**OBS2:[Cmdlets](https://docs.microsoft.com/en-us/powershell/scripting/developer/cmdlet/cmdlet-overview?view=powershell-7.1), are lightweight commands, small scripts, based on .NET classes, intended to perform a single specific function**
+**OBS1: PowerShell has a [naming convention for its functions](https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.1) that dictates the `ApprovedVerb-SingleNoun` syntax**
 
-**OBS3: PowerShell has a [naming convention for its functions](https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.1) that dictates the `ApprovedVerb-SingleNoun` syntax**
+**2.2 Cmdletbinding:**
 
-2.2 Cmdletbinding:
+* Use the `cmdletbinding` attribute to turn this into an advanced function -> `[cmdletbinding(SupportsShouldProcess)]`
 
+[Cmdletbinding](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_cmdletbindingattribute?view=powershell-7.1) is a PS function attribute that allows the function to operate as a cmdlet compiled in C#. 
 
+**OBS2: For Mike's example, apparently, there was no reason that could justify turning it to advanced function. However, adding the [SupportsShouldProcess](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_cmdletbindingattribute?view=powershell-7.1#supportsshouldprocess) argument provides a purpose, because it adds, for example, the Confirm parameter, which prompts the user before it runs the command on each object in the PS pipeline**
 
-* "Use a cmdletbinding to make it an advanced function"
-* [Cmdletbinding](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_cmdletbindingattribute?view=powershell-7.1) is a PS attribute that allows the function to operate as cmdlets compiled in C#
-  
+**2.3 Defining the parameters:**
+ 
 * Use the ["param" statement](https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.1#parameters) to define two mandatory parameters, separated by comma:
   * rgName - Resource Group Name ->
    ```
